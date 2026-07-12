@@ -21,10 +21,19 @@ const tablero = (function() {
 	];
 
 	const getTablero = function() {
-		return casillas;
-	}
+		return casillas.map(function(c) {
+			return {pos: c.pos, val: c.val};	
+		});
+	} //asi retorna una copia y no la original
 	
-	return {getTablero}
+	const marcarCasilla = function(pos, jug) {
+		if (casillas[pos].val == null) {
+			casillas[pos].val = jug;
+			return true;
+		}
+		return false;
+	}
+	return {getTablero, marcarCasilla}
 }
 )();
 
