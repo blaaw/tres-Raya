@@ -13,7 +13,6 @@ const tablero = (function() {
 		{pos: 2, val: null},
 		{pos: 3, val: null},
 		{pos: 4, val: null},
-		{pos: 4, val: null},
 		{pos: 5, val: null},
 		{pos: 6, val: null},
 		{pos: 7, val: null},
@@ -26,9 +25,9 @@ const tablero = (function() {
 		});
 	} //asi retorna una copia y no la original
 	
-	const marcarCasilla = function(pos, jug) {
-		if (casillas[pos].val == null) {
-			casillas[pos].val = jug;
+	const marcarCasilla = function(cas, jug) {
+		if (casillas[cas].val == null) {
+			casillas[cas].val = jug;
 			return true;
 		}
 		return false;
@@ -51,18 +50,52 @@ const jugador = function(nombre, simbolo) {
 	return {getNombre, setNombre, getSimbolo}
 }
 
-// EMPEZAR A CREAR LA LOGICA
-/* LOGICA para insetar en casilla FUNCIONAL
-console.log(tablero.getTablero())
-table = tablero.getTablero()
-for (let rows = 0; rows < table.length; rows++) {
-	for (let  casilla = 0; casilla < table[rows].length; casilla++) {
-		if (rows == 1 && casilla == 1) {
-			table[rows][casilla] = "X";
-		}
-	}
-}
+// Logica del juego: empieza un turno donde salen todas las casillas,
+// se elige en cada turno que jugador tiene la capacidad de modificar casilla,
+// jugador turno actual modifica la casilla, se lee el tablero despues de
+// la jugada a ver si alguien a ganado, si no se intercambia el jugador 
+// de turno y se pasa al siguiente turno.
+// COSAS QUE VEO A PRIMERAS:
+// 	- El controlador del juego es unico y es un objeto con objetos y funciones
+// 	- while hayganador false o haya valores null en tablero que sigua el juego 
+// 	- ^ este while pertenece mas bien a al interfaz, juego solamente checkea ganador
+// 	cada vez que sea llamado
+// 	- 2 objetos jugadores
+// 	- var contadorturno = 0
+// 		- elegir jugador turno (si es par J1, si es impar J2) 
+// 		- meter casilla y simbolo jugador en tablero.marcarCasilla()
+// 		y guardar el resultado de la funcion en variable
+//		- hayganador() (si true > break loop, else > contador++)
+// 	- un objeto para checkear ganador
+// 		- posibles combos ganadores {}
+// 		- hayganador() true or false (por defecto false)
+// 		- quienganador
 
-console.log(tablero.getTablero())
-VIENDO LA LOGICA NECESITO ENTONCES UNA FUNCION QUE COJA (row, column, simbolo)
-*/
+const juego = (function() {
+	const playerX = jugador("Jugador 1", "X")
+	const player0 = jugador("Jugador 2", "0")
+	let contadorTurno = 0
+	
+	const jugadorTurnoActual = () => contadorTurno % 2 == 0 ? playerX : player0
+
+	const turno = function(casilla) {
+		const jugadorActual = jugadorTurnoActual();
+		const table = tablero.getTablero();
+		const casillaMarcada = table.find(cas => cas.pos == casilla);
+
+		if (casilla > 8 || casilla < 0 || casillaMarcada.val != null){
+			return 
+		}
+		const jugada = tablero.marcarCasilla(casilla, jugadorActual.getSimbolo())
+		
+		contadorTurno++;
+	}
+	return {turno}
+}
+)();
+
+juego.turno(15) //se lo salta por no ser valido
+juego.turno(4)
+juego.turno(7)
+juego.turno(7)  //se lo salta por no ser valido
+juego.turno(8)
