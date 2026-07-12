@@ -8,9 +8,16 @@
 //PURE DATA
 const tablero = (function() {
 	let casillas = [
-		[null,null ,null],
-		[null,null ,null],
-		[null,null ,null]
+		{pos: 0, val: null},
+		{pos: 1, val: null},
+		{pos: 2, val: null},
+		{pos: 3, val: null},
+		{pos: 4, val: null},
+		{pos: 4, val: null},
+		{pos: 5, val: null},
+		{pos: 6, val: null},
+		{pos: 7, val: null},
+		{pos: 8, val: null},
 	];
 
 	const getTablero = function() {
@@ -22,8 +29,8 @@ const tablero = (function() {
 )();
 
 const jugador = function(nombre, simbolo) {
-	const setNombre = function(x) {
-		nombre = x;
+	const setNombre = function(n) {
+		nombre = n;
 	}
 	
 	const getNombre = function() {
@@ -34,7 +41,6 @@ const jugador = function(nombre, simbolo) {
 	}
 	return {getNombre, setNombre, getSimbolo}
 }
-
 
 // EMPEZAR A CREAR LA LOGICA
 /* LOGICA para insetar en casilla FUNCIONAL
