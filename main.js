@@ -6,48 +6,42 @@
  * 	jugador tiene un simbolo X o 0 que una vez asignado, no se puede cambiar*/
 
 //PURE DATA
-const tablero = (function() {
-	let casillas = [
-		{pos: 0, val: null},
-		{pos: 1, val: null},
-		{pos: 2, val: null},
-		{pos: 3, val: null},
-		{pos: 4, val: null},
-		{pos: 5, val: null},
-		{pos: 6, val: null},
-		{pos: 7, val: null},
-		{pos: 8, val: null},
-	];
+const tablero = (function () {
+    let casillas = [
+        { pos: 0, val: null }, { pos: 1, val: null }, { pos: 2, val: null },
+        { pos: 3, val: null }, { pos: 4, val: null }, { pos: 5, val: null },
+        { pos: 6, val: null }, { pos: 7, val: null }, { pos: 8, val: null },
+    ];
 
-	const getTablero = function() {
-		return casillas.map(function(c) {
-			return {pos: c.pos, val: c.val};	
-		});
-	} //asi retorna una copia y no la original
-	
-	const marcarCasilla = function(cas, jug) {
-		if (casillas[cas].val == null) {
-			casillas[cas].val = jug;
-			return true;
-		}
-		return false;
-	}
-	return {getTablero, marcarCasilla}
+    const getTablero = function () {
+        return casillas.map(function (c) {
+            return { pos: c.pos, val: c.val };
+        });
+    } //asi retorna una copia y no la original
+
+    const marcarCasilla = function (cas, jug) {
+        if (casillas[cas].val == null) {
+            casillas[cas].val = jug;
+            return true;
+        }
+        return false;
+    }
+    return { getTablero, marcarCasilla }
 }
 )();
 
-const jugador = function(nombre, simbolo) {
-	const setNombre = function(n) {
-		nombre = n;
-	}
-	
-	const getNombre = function() {
-		return nombre;
-	}
-	const getSimbolo = function() {
-		return simbolo;
-	}
-	return {getNombre, setNombre, getSimbolo}
+const jugador = function (nombre, simbolo) {
+    const setNombre = function (n) {
+        nombre = n;
+    }
+
+    const getNombre = function () {
+        return nombre;
+    }
+    const getSimbolo = function () {
+        return simbolo;
+    }
+    return { getNombre, setNombre, getSimbolo }
 }
 
 // Logica del juego: empieza un turno donde salen todas las casillas,
@@ -71,31 +65,51 @@ const jugador = function(nombre, simbolo) {
 // 		- hayganador() true or false (por defecto false)
 // 		- quienganador
 
-const juego = (function() {
-	const playerX = jugador("Jugador 1", "X")
-	const player0 = jugador("Jugador 2", "0")
-	let contadorTurno = 0
-	
-	const jugadorTurnoActual = () => contadorTurno % 2 == 0 ? playerX : player0
+const juego = (function () {
+    const playerX = jugador("Jugador 1", "X")
+    const player0 = jugador("Jugador 2", "0")
+    let contadorTurno = 0
 
-	const turno = function(casilla) {
-		const jugadorActual = jugadorTurnoActual();
-		const table = tablero.getTablero();
-		const casillaMarcada = table.find(cas => cas.pos == casilla);
+    const jugadorTurnoActual = () => contadorTurno % 2 == 0 ? playerX : player0
 
-		if (casilla > 8 || casilla < 0 || casillaMarcada.val != null){
-			return 
-		}
-		const jugada = tablero.marcarCasilla(casilla, jugadorActual.getSimbolo())
-		
-		contadorTurno++;
-	}
-	return {turno}
+    const ganador = { //honestly yhh... this part na 50% AI 
+        indicesCombosGanar: [
+            [0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]
+        ],
+        checkGanador: function(tablero) {
+            for(let combo of this.indicesCombosGanar) {
+                const [x,y,z] = combo;
+
+                const valorX = tablero[x].val;
+                const valorY = tablero[y].val;
+                const valorZ = tablero[z].val;
+
+                if (valorX && valorX === valorY && valorX === valorZ) {
+                    return valorX;
+                }
+            }
+            return null;
+        }, 
+    }
+    const turno = function (casilla) {
+        const casillaMarcada = tablero.getTablero().find(cas => cas.pos == casilla);
+
+        if (casilla > 8 || casilla < 0 || casillaMarcada.val != null) {
+            return
+        }
+        const jugadorActual = jugadorTurnoActual();
+
+        const jugada = tablero.marcarCasilla(casilla, jugadorActual.getSimbolo())
+
+        const valorGanador = ganador.checkGanador(tablero.getTablero());
+
+        if (valorGanador != null) {
+           console.log("Ha ganado", jugadorActual.getNombre()) 
+            return
+        }
+        contadorTurno++;
+    }
+    return { turno }
 }
 )();
 
-juego.turno(15) //se lo salta por no ser valido
-juego.turno(4)
-juego.turno(7)
-juego.turno(7)  //se lo salta por no ser valido
-juego.turno(8)
