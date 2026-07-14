@@ -1,0 +1,18 @@
+main {
+    display: grid;
+    grid-template-columns:1fr 1fr 1fr; 
+    width: fit-content;
+}
+
+main .casillas {
+    width: 5rem;
+    height: 5rem;
+    margin: 2px;
+    background-color: aquamarine;
+    border: 1px solid blue;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: larger;
+    color: blue;
+}
