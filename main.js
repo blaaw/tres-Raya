@@ -113,3 +113,19 @@ const juego = (function () {
 }
 )();
 
+//UI
+const all_divs = document.querySelectorAll("div");
+all_divs.forEach(div => div.addEventListener("click", function() {
+    juego.turno(this.id);
+    updateScreen();
+}))
+
+function updateScreen () {
+    all_divs.forEach(function (div) {
+        const div_id = parseInt(div.id, 10);
+        const casillaDiv = tablero.getTablero().find(casilla => casilla.pos == div_id);
+        div.textContent = casillaDiv.val;
+        }
+    )
+}
+
