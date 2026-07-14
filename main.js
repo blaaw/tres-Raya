@@ -69,7 +69,6 @@ const juego = (function () {
     const playerX = jugador("Jugador 1", "X")
     const player0 = jugador("Jugador 2", "0")
     let contadorTurno = 0
-
     const jugadorTurnoActual = () => contadorTurno % 2 == 0 ? playerX : player0
 
     const ganador = { //honestly yhh... this part na 50% AI 
@@ -93,16 +92,13 @@ const juego = (function () {
     }
     const turno = function (casilla) {
         const casillaMarcada = tablero.getTablero().find(cas => cas.pos == casilla);
-
         if (casilla > 8 || casilla < 0 || casillaMarcada.val != null) {
             return
         }
+
         const jugadorActual = jugadorTurnoActual();
-
         const jugada = tablero.marcarCasilla(casilla, jugadorActual.getSimbolo())
-
         const valorGanador = ganador.checkGanador(tablero.getTablero());
-
         if (valorGanador != null) {
            console.log("Ha ganado", jugadorActual.getNombre()) 
             return
@@ -113,19 +109,17 @@ const juego = (function () {
 }
 )();
 
-//UI
-const all_divs = document.querySelectorAll("div");
+//UI - no se como lo he hecho sin IA pero he hecho magia
+const all_divs = document.querySelectorAll(".casillas");
 all_divs.forEach(div => div.addEventListener("click", function() {
     juego.turno(this.id);
-    updateScreen();
+    updateDivs();
 }))
 
-function updateScreen () {
+function updateDivs () {
     all_divs.forEach(function (div) {
-        const div_id = parseInt(div.id, 10);
-        const casillaDiv = tablero.getTablero().find(casilla => casilla.pos == div_id);
+        const casillaDiv = tablero.getTablero().find(casilla => casilla.pos == div.id);
         div.textContent = casillaDiv.val;
         }
     )
 }
-
