@@ -101,21 +101,29 @@ const juego = (function () {
         const valorGanador = ganador.checkGanador(tablero.getTablero());
         if (valorGanador != null) {
            console.log("Ha ganado", jugadorActual.getNombre()) 
-            return
+            return true;
         }
         contadorTurno++;
     }
-    return { turno }
+    return { turno, jugadorTurnoActual }
 }
 )();
 
 //UI - no se como lo he hecho sin IA pero he hecho magia
 const all_divs = document.querySelectorAll(".casillas");
+const h2 = document.querySelector("h2")
 all_divs.forEach(div => div.addEventListener("click", function() {
-    juego.turno(this.id);
+    const ganador = juego.turno(this.id);
     updateDivs();
+    renderH2(ganador); 
 }))
-
+function renderH2(ganador) {
+    if (ganador) {
+        h2.textContent = "Ha Ganado " + juego.jugadorTurnoActual().getNombre() + "!";
+    } else {
+        h2.textContent = "Turno de " + juego.jugadorTurnoActual().getNombre();
+    }
+}
 function updateDivs () {
     all_divs.forEach(function (div) {
         const casillaDiv = tablero.getTablero().find(casilla => casilla.pos == div.id);
