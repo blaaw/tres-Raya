@@ -93,5 +93,3 @@ Para la parte visual utilicé IA como ayuda; **la lógica y la implementación d
 
 ---
 **Beckham I. Lawrence -- 2026**
-
-Proyecto realizado como parte de mi aprendizaje de JavaScript con The Odin Project.
