@@ -71,7 +71,7 @@ const juego = (function () {
     let contadorTurno = 0
     const jugadorTurnoActual = () => contadorTurno % 2 == 0 ? playerX : player0
 
-    const ganador = { //honestly yhh... this part na 50% AI 
+    const ganador = {
         indicesCombosGanar: [
             [0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]
         ],
